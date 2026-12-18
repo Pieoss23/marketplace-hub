@@ -40,9 +40,9 @@ flowchart LR
     Connectors -. no direct persistence .-> SDK
 ```
 
-The central domain stays independent from frameworks, persistence and
-marketplace-specific payloads. Each external channel is added through the
-connector contract.
+Il dominio centrale resta indipendente da framework, persistenza e payload
+specifici dei marketplace. Ogni canale esterno viene aggiunto attraverso il
+contratto dei connettori.
 
 ## Cosa dimostra questo progetto
 
