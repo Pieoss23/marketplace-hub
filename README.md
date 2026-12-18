@@ -1,5 +1,10 @@
 # Marketplace Hub
 
+[![CI](https://github.com/Pieoss23/marketplace-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/Pieoss23/marketplace-hub/actions/workflows/ci.yml)
+![Node.js](https://img.shields.io/badge/Node.js-20%20%7C%2022%20%7C%2024-339933?logo=nodedotjs&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Un annuncio, scritto una volta, pubblicato su più marketplace attraverso
 connettori intercambiabili. Il dominio non sa nulla dei marketplace, i
 connettori non sanno nulla della persistenza, e ogni tentativo di
@@ -13,6 +18,31 @@ PostgreSQL via Prisma.
 > implementate e coperte da test; i connettori verso marketplace reali no.
 > La sezione [Note sul modello dati](#note-sul-modello-dati) spiega cosa è
 > canonico e cosa è prima iterazione.
+
+## Architettura in breve
+
+```mermaid
+flowchart LR
+    Web[Angular web app] --> Contracts[Shared contracts]
+    Extension[Browser extension] --> Contracts
+    Contracts --> API[NestJS API]
+
+    API --> Domain[Framework-free domain]
+    API --> Prisma[Prisma persistence adapter]
+    Prisma --> DB[(PostgreSQL)]
+
+    Domain --> SDK[Connector SDK]
+    SDK --> Mock[Mock connector]
+    SDK --> Connectors[Marketplace adapters]
+    Connectors --> Channels[External marketplaces]
+
+    Domain -. no framework imports .-> Domain
+    Connectors -. no direct persistence .-> SDK
+```
+
+The central domain stays independent from frameworks, persistence and
+marketplace-specific payloads. Each external channel is added through the
+connector contract.
 
 ## Cosa dimostra questo progetto
 
